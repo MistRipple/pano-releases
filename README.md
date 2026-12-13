@@ -8,7 +8,7 @@
 
 ## 核心亮点
 
-- **极致轻量化与单进程常驻**：约 1.2 MB 原生可执行文件，仅链接 6 个纯核心系统框架，无 `CoreImage`/`Metal` 显存飙升，无 `NSDockTilePlugIn` 额外进程；后台 5K 预热就绪仅约 **36 MB**，首次点击 `< 1ms` 秒开，静置 `0%` CPU、零网络遥测。
+- **单进程常驻**　Pano 在后台准备启动台和图标，通过程序坞图标或触发角唤起。
 - **多显示器屏幕触发角**：支持「左上角 / 右上角 / 左下角 / 右下角」免点击呼出，**无需辅助功能或输入监控权限**；鼠标甩至任意屏幕角落即在该屏打开或跨屏切换，双屏拼接共享角自动 `140ms` 驻留防误触。
 - **自适应液态玻璃二级分组**：原生接入 macOS 26+ `NSGlassEffectView`（旧版系统自动优雅回退），展开卡片随分组内应用行数自适应高度并避让顶部搜索框；超长分组支持 120Hz 纵向惯性滚动与边缘柔化遮罩。
 - **丝滑拖拽整理与一键优化排版**：
@@ -36,44 +36,23 @@
 
 ![Pano 原生偏好设置与多屏触发角](screenshots/04-settings-and-hotcorner.jpg)
 
-## 安装方式（macOS 13+ / Apple Silicon）
+## 安装与升级
 
-### 方式一：Homebrew 安装（推荐，Homebrew 7+）
+**macOS 13 及以上 · Apple Silicon 和 Intel**
+
+[下载 Pano 0.1.15 通用安装包](https://github.com/MistRipple/pano-releases/releases/download/v0.1.15/Pano-v0.1.15-universal.dmg) · [版本说明与校验和](https://github.com/MistRipple/pano-releases/releases/tag/v0.1.15) · [查看最新版](https://github.com/MistRipple/pano-releases/releases/latest)
+
+两种芯片共用一个 Universal 2 安装包，macOS 会自动选择原生版本。打开 DMG，将 `Pano.app` 拖入「应用程序」。从旧版 arm64 安装包首次升级时，请先退出应用，再使用新版 DMG 或 Homebrew。此版本使用 MistRipple 自签名，未经 Apple 公证。macOS 可能限制首次启动。
+
+**使用 Homebrew 安装**
 
 ```bash
-# 1. 添加 Tap 并按最小权限仅信任 pano
 brew tap MistRipple/tap
 brew trust --cask mistripple/tap/pano
-
-# 2. 安装 Pano
-brew install --cask MistRipple/tap/pano
-
-# 3. 移除隔离标记（当前为免费本地签名，未购买 Apple 公证证书）
-xattr -dr com.apple.quarantine /Applications/Pano.app
+brew install --cask mistripple/tap/pano
 ```
 
-安装完成后，将「应用程序」中的 **Pano** 拖入程序坞（Dock），点击图标或在偏好设置中开启**屏幕触发角**即可一键呼出/收起启动台。
-
-**升级：**
-```bash
-brew update && brew upgrade --cask MistRipple/tap/pano && xattr -dr com.apple.quarantine /Applications/Pano.app
-```
-
-**卸载：**
-```bash
-# 卸载应用并停止后台自启项
-brew uninstall --cask pano
-
-# 若需同时清除本地布局与配置数据
-brew uninstall --cask --zap pano
-```
-
-### 方式二：手动下载 DMG
-
-前往 [Releases](https://github.com/MistRipple/pano-releases/releases/latest) 下载 `Pano-v*-arm64.dmg`，拖入「应用程序」后执行一次：
-```bash
-xattr -dr com.apple.quarantine /Applications/Pano.app
-```
+升级用 `brew upgrade --cask mistripple/tap/pano`，卸载用 `brew uninstall --cask mistripple/tap/pano`。
 
 ## 常用快捷键与交互
 
@@ -92,3 +71,23 @@ xattr -dr com.apple.quarantine /Applications/Pano.app
 ## 问题反馈与建议
 
 欢迎直接在本仓库提交 [Issue](https://github.com/MistRipple/pano-releases/issues/new/choose) 反馈 Bug 或提出体验建议！
+
+---
+
+## English
+
+Open the launchpad from the Dock or a hot corner, search for apps and organize them into folders.
+
+### Installation
+
+[Download Pano 0.1.15 for macOS](https://github.com/MistRipple/pano-releases/releases/download/v0.1.15/Pano-v0.1.15-universal.dmg) · [Release notes and checksums](https://github.com/MistRipple/pano-releases/releases/tag/v0.1.15) · [Latest release](https://github.com/MistRipple/pano-releases/releases/latest)
+
+The Universal 2 DMG runs natively on Apple Silicon and Intel Macs with macOS 13 or later. Open the disk image and drag `Pano.app` to Applications. To upgrade from the arm64-only version, quit the app and use the new DMG or Homebrew. This release is self-signed by MistRipple and has not been notarized by Apple. macOS may restrict first launch.
+
+```bash
+brew tap MistRipple/tap
+brew trust --cask mistripple/tap/pano
+brew install --cask mistripple/tap/pano
+```
+
+To upgrade, run `brew upgrade --cask mistripple/tap/pano`. To uninstall, run `brew uninstall --cask mistripple/tap/pano`.
